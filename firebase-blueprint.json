@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile document",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "score": { "type": "number" },
+        "level": { "type": "string" },
+        "streak": { "type": "number" },
+        "rank": { "type": "number" },
+        "serverCreatedAt": { "type": "object" }
+      },
+      "required": ["uid", "name", "email", "photoURL", "createdAt", "score", "level", "streak", "rank"]
+    },
+    "Mission": {
+      "title": "Mission",
+      "description": "Eco mission detail",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "points": { "type": "number" },
+        "icon": { "type": "string" },
+        "category": { "type": "string" }
+      },
+      "required": ["id", "title", "description", "points", "icon", "category"]
+    },
+    "MissionCompletion": {
+      "title": "MissionCompletion",
+      "description": "Details of a completed mission by a user",
+      "type": "object",
+      "properties": {
+        "missionId": { "type": "string" },
+        "completedAt": { "type": "string" },
+        "pointsEarned": { "type": "number" }
+      },
+      "required": ["missionId", "completedAt", "pointsEarned"]
+    },
+    "Responses": {
+      "title": "Responses",
+      "description": "Earthy carbon footprint questionnaire responses",
+      "type": "object",
+      "properties": {
+        "transport": { "type": "string" },
+        "food": { "type": "string" },
+        "electricity": { "type": "string" },
+        "recycling": { "type": "string" },
+        "calculatedScore": { "type": "number" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["transport", "food", "electricity", "recycling", "calculatedScore", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/missions/{missionId}": {
+      "description": "Collection of global pre-populated missions",
+      "schema": { "$ref": "#/entities/Mission" }
+    },
+    "/users/{userId}": {
+      "description": "User profiles matching their Auth UID",
+      "schema": { "$ref": "#/entities/User" }
+    },
+    "/users/{userId}/missionCompletions/{missionId}": {
+      "description": "Subcollection of completed missions for a user",
+      "schema": { "$ref": "#/entities/MissionCompletion" }
+    },
+    "/users/{userId}/responses/{responseId}": {
+      "description": "Earthy footprint questionnaire answers document",
+      "schema": { "$ref": "#/entities/Responses" }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Planet Pal",
+  "description": "An interactive eco-friendly companion where your real-world sustainable actions grow and transform a beautiful virtual island.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
